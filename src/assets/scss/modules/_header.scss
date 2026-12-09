@@ -1,0 +1,129 @@
+@use "../abstracts/index" as *;
+
+header {
+    background-color: $fondSecondary;
+
+    .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        padding: 20px;
+        z-index: 999;
+        width: 100%;
+        background: $fondSecondary;
+        box-sizing: border-box;
+        border-bottom: 1px solid $colorTitre;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        @include responsive(tablet){
+            padding: 20px 40px;
+        }
+
+        @include responsive(desktop){
+            padding: 20px 80px;
+        }
+
+        .logoHeader {
+            background-color: $fond;
+            width: 50px;
+            height: 50px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid $colorTitre;
+
+            .imageLogo {
+                width: 33px;
+                rotate: -30deg; 
+            }
+        }
+
+        #menu-bouton {
+            width: 50px;
+            height: 50px;
+            overflow: hidden;
+            border-radius: 30px;
+            color: $colorTitre;
+            line-height: 50px;
+            text-align: center;
+            font-size: 40px;
+            cursor: pointer;
+            transition: all .5s;
+
+            @include responsive(tablet){
+                display: none;
+            }
+        }
+
+        #menu-bouton::after {
+            content: '≡';
+        }
+
+        #menu-bouton.close {
+            color: $colorTitre;
+        }
+        
+        #menu-bouton.close::after {
+            content: '×';
+        }
+
+        #menuOrdi {
+            display: none;
+
+            @include responsive(tablet){
+                display: block;
+            }
+
+            ul {
+                display: flex;
+                list-style: none;
+                gap: 30px;
+                font-size: 20px;
+
+                a {
+                    color: $colorText;
+                }
+            }
+        }
+    }
+}
+
+#menu {
+    transition: transform .5s;
+    position: fixed; 
+    top: 0;
+    left: 0;
+    z-index: 998; 
+    width: 100%;
+    transform: translateY(-300px);
+
+    @include responsive(tablet){
+        display: none;
+    }
+
+    a{
+        text-decoration: none;
+        color: $colorText;
+    }
+
+    ul {
+        margin: 0;
+        padding: 0;
+        li {
+            display: block;
+            height: 50px;
+            line-height: 50px;
+            padding: 0 12px;
+            border-bottom: 1px solid $colorTitre;
+            background: $fondSecondary;
+            color: $colorTitre; 
+        }
+    }
+}
+
+#menu.show-menu {
+    transform: translateY(91px); 
+}

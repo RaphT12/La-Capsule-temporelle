@@ -1,0 +1,55 @@
+@use "../base/global";
+@use "../abstracts/index" as *;
+
+.PageMur{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 90%;
+    margin: auto;
+
+    @include responsive(tablet){
+        max-width: 700px;
+    }
+
+    @include responsive(desktop){
+        max-width: 1000px;
+    }
+
+    .header{
+        margin-top: 130px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ListeDesCapsule{
+
+        .capsules{
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+
+            a{
+                width: 100%;
+
+                .capsule{
+                    width: 100%;
+                }
+            }
+
+            // ordi : 2 capsules par ligne
+            @include responsive(desktop){
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+
+                a{
+                    width: calc(50% - 8px);
+                }
+            }
+        }
+    }
+}

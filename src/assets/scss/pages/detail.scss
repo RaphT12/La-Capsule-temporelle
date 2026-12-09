@@ -1,0 +1,57 @@
+@use "../base/global";
+@use "../abstracts/index" as *;
+
+.PageDetail{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 90%;
+    margin: auto;
+
+    @include responsive(tablet){
+        max-width: 700px;
+    }
+
+    .header{
+        margin-top: 130px;
+    }
+
+    .infos{
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        width: 95%;
+        margin: auto;
+
+        p{
+            padding-bottom: 5px;
+            border-bottom: 1px solid $colorTitre;
+        }
+    }
+
+    .message{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 95%;
+        margin: auto;
+
+        h3{
+            text-align: center;
+            font-size: 18px;
+        }
+
+        p{
+            font-size: 14px;
+
+            @include responsive(tablet){
+                font-size: 16px;
+            }
+        }
+    }
+
+    .dateCreation{
+        width: 95%;
+        margin: auto;
+    }
+}

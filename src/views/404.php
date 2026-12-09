@@ -1,12 +1,15 @@
 <?php ob_start() ?>
-<h1>404</h1>
 
-<a href="/">Retour à l'accueil</a>
+<section class="Page404">
+	<h1>Erreur 404</h1>
+	<p>Cette page n'existe pas.</p>
+	<a href="/" class="BoutonPrincipale">Retour à l'accueil</a>
+</section>
 
 <?php
 render('default', true, [
 	'title' => 'Error',
-	'css' => '404',
+	'css' => 'pages/404',
 	'content' => ob_get_clean(),
 ]);
 ?>

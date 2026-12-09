@@ -12,9 +12,13 @@
 </head>
 
 <body>
+	<?php render("Partials/header", True);?>
 	<main>
 		<?= $content ?>
 	</main>
+	<?php render("Partials/footer", True);?>
+
+	<script src = "assets/script/script.js"></script>
 </body>
 
 </html>

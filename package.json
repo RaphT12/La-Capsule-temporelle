@@ -1,0 +1,24 @@
+{
+  "name": "la-capsule-temporelle",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "sass --watch src/assets/scss:src/assets/css"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RaphT12/La-Capsule-temporelle.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/RaphT12/La-Capsule-temporelle/issues"
+  },
+  "homepage": "https://github.com/RaphT12/La-Capsule-temporelle#readme",
+  "devDependencies": {
+    "sass": "^1.109.0"
+  }
+}

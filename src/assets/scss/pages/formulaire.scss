@@ -1,0 +1,63 @@
+@use "../base/global";
+@use "../abstracts/index" as *;
+
+.PageFormulaire{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 90%;
+    margin: auto;
+
+    @include responsive(tablet){
+        max-width: 700px;
+    }
+
+    .header{
+        margin-top: 130px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    form{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 90%;
+        margin: auto;
+
+        .champ{
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+
+            input,
+            textarea{
+                width: 100%;
+                border: 1px solid $colorTitre;
+                border-radius: 25px;
+                background-color: $fond;
+                padding: 0 15px;
+                font-family: inherit;
+                color: $colorText;
+            }
+
+            input{
+                height: 40px;
+            }
+
+            textarea{
+                height: 150px;
+                padding: 15px;
+                resize: none;
+            }
+        }
+
+        .BoutonPrincipale{
+            align-self: center;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+    }
+}

@@ -1,0 +1,6 @@
+@use "../abstracts/index" as *;
+
+.BoutonPrincipale{
+    @include Bouton();
+    background-color: $fondSecondary;
+}

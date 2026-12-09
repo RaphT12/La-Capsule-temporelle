@@ -1,0 +1,29 @@
+@use "../abstracts/index" as *;
+
+.ouvert{
+    @include Card();
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    .contenuCapsuleOuvert{
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        width: 90%;
+        margin: auto;
+
+        .haut{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            .cadenaOuvert{
+            
+                .cadenasOuvert{
+                    width: 37px;
+                }
+            }
+        }
+    }
+}

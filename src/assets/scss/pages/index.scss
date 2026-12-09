@@ -1,0 +1,48 @@
+@use "../base/global";
+@use "../abstracts/index" as *;
+
+.Accueil{
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    width: 90%;
+    margin: auto;
+
+    @include responsive(tablet){
+        max-width: 700px;
+    }
+
+    .logoAccueil{
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        .imageLogoAccueil{
+            width: 150px;
+            rotate: -30deg;
+            margin-top: 150px;
+
+            @include responsive(desktop){
+                width: 200px;
+            }
+        }
+    }
+
+    .Text{
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .boutons{
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+
+        a{
+            width: 100%;
+            max-width: 350px;
+        }
+    }
+}

@@ -1,0 +1,366 @@
+@charset "UTF-8";
+@import url("https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap");
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+header {
+  background-color: #E5CAAE;
+}
+header .header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 20px;
+  z-index: 999;
+  width: 100%;
+  background: #E5CAAE;
+  box-sizing: border-box;
+  border-bottom: 1px solid #704300;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media screen and (min-width: 768px) {
+  header .header {
+    padding: 20px 40px;
+  }
+}
+@media screen and (min-width: 1024px) {
+  header .header {
+    padding: 20px 80px;
+  }
+}
+header .header .logoHeader {
+  background-color: #FFFBF9;
+  width: 50px;
+  height: 50px;
+  border-radius: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #704300;
+}
+header .header .logoHeader .imageLogo {
+  width: 33px;
+  rotate: -30deg;
+}
+header .header #menu-bouton {
+  width: 50px;
+  height: 50px;
+  overflow: hidden;
+  border-radius: 30px;
+  color: #704300;
+  line-height: 50px;
+  text-align: center;
+  font-size: 40px;
+  cursor: pointer;
+  transition: all 0.5s;
+}
+@media screen and (min-width: 768px) {
+  header .header #menu-bouton {
+    display: none;
+  }
+}
+header .header #menu-bouton::after {
+  content: "≡";
+}
+header .header #menu-bouton.close {
+  color: #704300;
+}
+header .header #menu-bouton.close::after {
+  content: "×";
+}
+header .header #menuOrdi {
+  display: none;
+}
+@media screen and (min-width: 768px) {
+  header .header #menuOrdi {
+    display: block;
+  }
+}
+header .header #menuOrdi ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  font-size: 20px;
+}
+header .header #menuOrdi ul a {
+  color: #4B2D00;
+}
+
+#menu {
+  transition: transform 0.5s;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 998;
+  width: 100%;
+  transform: translateY(-300px);
+}
+@media screen and (min-width: 768px) {
+  #menu {
+    display: none;
+  }
+}
+#menu a {
+  text-decoration: none;
+  color: #4B2D00;
+}
+#menu ul {
+  margin: 0;
+  padding: 0;
+}
+#menu ul li {
+  display: block;
+  height: 50px;
+  line-height: 50px;
+  padding: 0 12px;
+  border-bottom: 1px solid #704300;
+  background: #E5CAAE;
+  color: #704300;
+}
+
+#menu.show-menu {
+  transform: translateY(91px);
+}
+
+footer {
+  margin-top: 100px;
+  background-color: #E5CAAE;
+  border-top: 1px solid #704300;
+}
+footer a {
+  text-decoration: none;
+  color: #4B2D00;
+}
+footer .footer {
+  display: flex;
+  flex-direction: column;
+  width: 80%;
+  margin: auto;
+  gap: 40px;
+}
+@media screen and (min-width: 768px) {
+  footer .footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    max-width: 900px;
+  }
+}
+footer .footer .titreFooter {
+  margin-top: 20px;
+}
+footer .footer .titreFooter p {
+  color: #4B2D00;
+}
+@media screen and (min-width: 768px) {
+  footer .footer .navFooter {
+    margin-top: 20px;
+  }
+}
+footer .footer .navFooter ul {
+  display: flex;
+  list-style: none;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 20px;
+}
+footer .footer .copyright {
+  text-align: center;
+  color: #4B2D00;
+  margin-bottom: 30px;
+}
+@media screen and (min-width: 768px) {
+  footer .footer .copyright {
+    width: 100%;
+  }
+}
+
+.BoutonPrincipale {
+  width: 100%;
+  max-width: 350px;
+  height: 50px;
+  border: 1px solid #704300;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #704300;
+  font-size: 20px;
+  background-color: #E5CAAE;
+}
+
+.BoutonSecondaire {
+  width: 100%;
+  max-width: 350px;
+  height: 50px;
+  border: 1px solid #704300;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #704300;
+  font-size: 20px;
+  background-color: #FFFBF9;
+}
+
+.ferme {
+  width: 90%;
+  border: 1px solid #704300;
+  border-radius: 25px;
+  min-height: 180px;
+  background-color: #E5CAAE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ferme .contenuCapsuleFerme {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.ferme .contenuCapsuleFerme .Cadenas {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  font-size: 24px;
+  font-weight: 600;
+}
+.ferme .contenuCapsuleFerme .Cadenas img {
+  width: 40px;
+}
+
+.ouvert {
+  width: 90%;
+  border: 1px solid #704300;
+  border-radius: 25px;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ouvert .contenuCapsuleOuvert {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 90%;
+  margin: auto;
+}
+.ouvert .contenuCapsuleOuvert .haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ouvert .contenuCapsuleOuvert .haut .cadenaOuvert .cadenasOuvert {
+  width: 37px;
+}
+
+body {
+  font-family: "Intel One Mono", sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+h3 {
+  font-size: 24px;
+  color: #704300;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 32px;
+  color: #704300;
+  font-weight: 600;
+  line-height: 38px;
+}
+@media screen and (min-width: 768px) {
+  h1 {
+    font-size: 36px;
+    line-height: 42px;
+  }
+}
+@media screen and (min-width: 1024px) {
+  h1 {
+    font-size: 44px;
+    line-height: 50px;
+  }
+}
+
+p {
+  color: #4B2D00;
+}
+
+a {
+  text-decoration: none;
+}
+
+h2 {
+  font-size: 28px;
+  color: #704300;
+  font-weight: 600;
+}
+@media screen and (min-width: 768px) {
+  h2 {
+    font-size: 32px;
+  }
+}
+
+span {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.Accueil {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  width: 90%;
+  margin: auto;
+}
+@media screen and (min-width: 768px) {
+  .Accueil {
+    max-width: 700px;
+  }
+}
+.Accueil .logoAccueil {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.Accueil .logoAccueil .imageLogoAccueil {
+  width: 150px;
+  rotate: -30deg;
+  margin-top: 150px;
+}
+@media screen and (min-width: 1024px) {
+  .Accueil .logoAccueil .imageLogoAccueil {
+    width: 200px;
+  }
+}
+.Accueil .Text {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.Accueil .boutons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.Accueil .boutons a {
+  width: 100%;
+  max-width: 350px;
+}
+
+/*# sourceMappingURL=index.css.map */

@@ -1,0 +1,30 @@
+@use "_variables.scss" as *;
+
+@mixin responsive($breakpoint) {
+    @if $breakpoint == tablet {
+        @media screen and (min-width: 768px) { @content; }
+    }
+    @else if $breakpoint == desktop {
+        @media screen and (min-width: 1024px) { @content; }
+    }
+}
+
+@mixin Card{
+    width: 90%;
+    border: 1px solid $colorTitre;
+    border-radius: 25px;
+    min-height: 180px;
+}
+
+@mixin Bouton{
+    width: 100%;
+    max-width: 350px;
+    height: 50px;
+    border: 1px solid $colorTitre;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: $colorTitre;
+    font-size: 20px;
+}

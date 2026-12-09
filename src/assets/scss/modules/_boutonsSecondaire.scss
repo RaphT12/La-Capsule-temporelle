@@ -1,0 +1,6 @@
+@use "../abstracts/index" as *;
+
+.BoutonSecondaire{
+    @include Bouton();
+    background-color: #FFFBF9;
+}

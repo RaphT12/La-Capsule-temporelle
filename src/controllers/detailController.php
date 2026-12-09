@@ -1,0 +1,7 @@
+<?php
+
+
+
+render('detail', false, [
+	
+]);

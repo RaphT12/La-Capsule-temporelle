@@ -1,0 +1,67 @@
+@use "reset.scss";
+@use "../modules/header";
+@use "../modules/footer";
+@use "../modules/boutonsPrincipale";
+@use "../modules/boutonsSecondaire";
+@use "../modules/cardFerme";
+@use "../modules/cardOuvert";
+@use "../abstracts/index" as *;
+
+@import url('https://fonts.googleapis.com/css2?family=Intel+One+Mono:ital,wght@0,300..700;1,300..700&display=swap');
+
+body{
+    font-family: 'Intel One Mono', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main{
+    flex: 1;
+}
+
+h3{
+   font-size: 24px;
+   color: $colorTitre; 
+   font-weight: 600;
+}
+
+h1{
+    font-size: 32px;
+    color: $colorTitre;
+    font-weight: 600;
+    line-height: 38px;
+
+    @include responsive(tablet){
+        font-size: 36px;
+        line-height: 42px;
+    }
+
+    @include responsive(desktop){
+        font-size: 44px;
+        line-height: 50px;
+    }
+}
+
+p{
+    color: $colorText;
+}
+
+a{
+    text-decoration: none;
+}
+
+h2{
+    font-size: 28px;
+    color: $colorTitre;
+    font-weight: 600;
+
+    @include responsive(tablet){
+        font-size: 32px;
+    }
+}
+
+span{
+    font-size: 20px;
+    font-weight: 600;
+}
