@@ -1,28 +1,37 @@
 @use "../abstracts/index" as *;
 
-.ouvert{
+.ouverte{
     @include Card();
+    background-color: $fond;
     display: flex;
-    align-items: center;
-    justify-content: center;
+    flex-direction: column;
+    position: relative;
 
     .contenuCapsuleOuvert{
         display: flex;
         flex-direction: column;
-        gap: 20px;
-        width: 90%;
-        margin: auto;
+        gap: 15px;
+        margin-left: 15px;
 
-        .haut{
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-
-            .cadenaOuvert{
+        .titre{
+            width: 90%;
+            margin-top: 70px;
             
-                .cadenasOuvert{
-                    width: 37px;
-                }
+            p{
+                margin-top: 5px;
+            }
+        }
+
+        .footerCard{
+            position: absolute;
+            bottom: 10px;
+            width: 100%;
+
+            .separation{
+                width: 90%;
+                height: 1px;
+                margin-bottom: 10px;
+                background-color: $colorTitre;
             }
         }
     }

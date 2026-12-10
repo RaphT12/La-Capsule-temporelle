@@ -1,0 +1,11 @@
+@use "../abstracts/index" as *;
+
+.ouvert{
+    @include Cadena();
+    background-color: $fondVert;
+    border: 1px solid $borderVert;
+
+    p{
+        color: $colorVert;
+    }
+}

@@ -7,124 +7,84 @@
 			<p>Voici l’endroit ou toutes les capsules sont entreposer, cherchez celle qui vous est destinée.</p>
 		</div>
 		<div class="ListeDesCapsule">
+			<div class="formulaireTrie">
+				<form action="" method="get">
+					<div class="champ">
+						<label for="destinataire">Destinataire</label>
+						<select name="destinataire" id="destinataire">
+							<option value="">Choisire un destinataire</option>
+							<?php foreach($destinataire as $capsule): ?>
+								<option value=<?= $capsule['destinataire'] ?>><?= $capsule['destinataire'] ?></option>
+							<?php endforeach ?>
+						</select>
+					</div>
+					<div class="champ">
+						<label for="ouverture">Date ouverture</label>
+						<select name="ouverture" id="ouverture">
+							<option value="">Choisire un etat</option>
+							<option value="ouvert">Ouvert</option>
+							<option value="fermee">Fermée</option>
+						</select>		
+					</div>
+					<div class="champ boutons">
+						<button class='BoutonPrincipale' type="submit" class="BoutonTrie">Trier</button>
+						<a href="mur"><div class='BoutonSecondaire'>Reload</div></a>
+					</div>
+				</form>
+			</div>
 			<h2>Les capsules</h2>
 			<div class="capsules">
-
-				<!-- ferme -->
-				<a href="detail">
-					<div class="capsule ferme">
-						<div class="contenuCapsuleFerme">
-							<div class="TitreTheme">
-								<p><span>Mon premier jour ...</span> | Souvenir</p>
-							</div>
-							<div class="Cadenas">
-								<img src="assets/images/cadenas.png" alt="Cadenas">
-								<p>12 JOURS</p>
-							</div>
-							<div class="AuteurDest">
-								<p><span>Lina</span> | Camille</p>
-							</div>
-						</div>
+				<?php if(!empty($message) && array_key_exists('vide', $message)): ?>
+					<div class="messageErreur">
+						<p><?= $message['vide'] ?></p>
 					</div>
-				</a>
-
-				<!-- ouvert -->
-				<a href="detail">
-					<div class="capsule ouvert">
-						<div class="contenuCapsuleOuvert">
-							<div class="haut">
-								<div class="infosCard">
-									<p><span>Es-tu devenu ... ?</span> | Objectif</p>
-									<p><span>Hugo</span> | Kévin</p>
-								</div>
-								<div class="cadenaOuvert">
-									<img class="cadenasOuvert" src="assets/images/cadenas-ouvert.png" alt="Cadenas">
+				<?php endif ?>
+				<?php foreach($capsules as $capsule): ?>
+					<?php if($capsule['date_ouverture'] > $datejour): ?>
+						<a href="detail?id=<?= $capsule['id_capsule'] ?>">
+							<div class="capsule ferme">
+								<div class="contenuCapsuleFerme">
+									<div class="cadenasInfo scelle">
+										<img src="assets/images/cadenas.png" alt="Cadenas">
+										<p><?= timeLeft($capsule['date_ouverture'])?></p>
+									</div>
+									<div class="themeCard">
+										<p><?= $capsule["nom_theme"] ?></p>
+									</div>
+									<div class="titre">
+										<h3><?= $capsule['titre'] ?></h3>
+									</div>
+									<div class="footerCard">
+										<div class="separation"></div>
+										<p><span>De</span> <?= $capsule['auteur'] ?> | <span>Pour</span> <?= $capsule['destinataire'] ?></p>
+									</div>
 								</div>
 							</div>
-							<div class="bas">
-								<p>Ton objectif était de décrocher un stage en développement web. Dis-moi ...</p>
-							</div>
-						</div>
-					</div>
-				</a>
-
-				<!-- ferme -->
-				<a href="detail">
-					<div class="capsule ferme">
-						<div class="contenuCapsuleFerme">
-							<div class="TitreTheme">
-								<p><span>Pari sur le projet</span> | Défis</p>
-							</div>
-							<div class="Cadenas">
-								<img src="assets/images/cadenas.png" alt="Cadenas">
-								<p>12 JOURS</p>
-							</div>
-							<div class="AuteurDest">
-								<p><span>Emma</span> | Tom</p>
-							</div>
-						</div>
-					</div>
-				</a>
-
-				<!-- ouvert -->
-				<a href="detail">
-					<div class="capsule ouvert">
-						<div class="contenuCapsuleOuvert">
-							<div class="haut">
-								<div class="infosCard">
-									<p><span>La blague du ...</span> | Humour</p>
-									<p><span>Tom</span> | Ines</p>
-								</div>
-								<div class="cadenaOuvert">
-									<img class="cadenasOuvert" src="assets/images/cadenas-ouvert.png" alt="Cadenas">
+						</a>
+					<?php else: ?>
+						<a href="detail?id=<?= $capsule['id_capsule'] ?>">
+							<div class="capsule ouverte">
+								<div class="contenuCapsuleOuvert">
+									<div class="cadenasInfo ouvert">
+										<img src="assets/images/cadenas-ouvert.png" alt="Cadenas">
+										<p>OUVERT</p>
+									</div>
+									<div class="themeCard">
+										<p><?= $capsule["nom_theme"] ?></p>
+									</div>
+									<div class="titre">
+										<h3><?= $capsule["titre"] ?></h3>
+										<P><?= mb_substr($capsule['message'], 0, 40) ?>...</P>
+									</div>
+									<div class="footerCard">
+										<div class="separation"></div>
+										<p><span>De</span> <?= $capsule['auteur'] ?> | <span>Pour</span> <?= $capsule['destinataire'] ?></p>
+									</div>
 								</div>
 							</div>
-							<div class="bas">
-								<p>Tu te souviens du jour où le projecteur a affiché les mauvaises ...</p>
-							</div>
-						</div>
-					</div>
-				</a>
-
-
-				<!-- ferme -->
-				<a href="detail">
-					<div class="capsule ferme">
-						<div class="contenuCapsuleFerme">
-							<div class="TitreTheme">
-								<p><span>Merci pour vos cours</span> | Souvenir</p>
-							</div>
-							<div class="Cadenas">
-								<img src="assets/images/cadenas.png" alt="Cadenas">
-								<p>12 JOURS</p>
-							</div>
-							<div class="AuteurDest">
-								<p><span>Nina</span> | Monsieur Lambert</p>
-							</div>
-						</div>
-					</div>
-				</a>
-
-				<!-- ouvert -->
-				<a href="detail">
-					<div class="capsule ouvert">
-						<div class="contenuCapsuleOuvert">
-							<div class="haut">
-								<div class="infosCard">
-									<p><span>Ce que j'espère de toi</span> | Defis</p>
-									<p><span>Yanis</span> | Sarah</p>
-								</div>
-								<div class="cadenaOuvert">
-									<img class="cadenasOuvert" src="assets/images/cadenas-ouvert.png" alt="Cadenas">
-								</div>
-							</div>
-							<div class="bas">
-								<p>J'espère que tu auras réalisé ton rêve de voyager avant tes trente ans.</p>
-							</div>
-						</div>
-					</div>
-				</a>
-
+						</a>
+					<?php endif ?>
+				<?php endforeach ?>
 			</div>
 		</div>
 	</article>

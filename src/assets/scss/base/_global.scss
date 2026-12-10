@@ -4,6 +4,9 @@
 @use "../modules/boutonsPrincipale";
 @use "../modules/boutonsSecondaire";
 @use "../modules/cardFerme";
+@use "../modules/cadenaFerme";
+@use "../modules/cadenaOuvert";
+@use "../modules/theme";
 @use "../modules/cardOuvert";
 @use "../abstracts/index" as *;
 
@@ -24,6 +27,7 @@ h3{
    font-size: 24px;
    color: $colorTitre; 
    font-weight: 600;
+   line-height: 30px;
 }
 
 h1{
@@ -62,6 +66,25 @@ h2{
 }
 
 span{
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 600;
 }
+
+.messageErreur{
+    margin: 150px auto;
+    display: flex;
+    border-radius: 100px;
+    border: 1px solid $borderRouge;
+    align-items: center;
+    justify-content: center;
+    background-color: $fondRouge;
+    height: 50px;
+    min-width: 70%;
+    max-width: 300px;
+
+    p{
+        color: $colorRouge;
+    }
+}
+
+

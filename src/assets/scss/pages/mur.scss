@@ -25,6 +25,69 @@
 
     .ListeDesCapsule{
 
+        .formulaireTrie{
+            form{
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                margin-bottom: 20px;
+
+                .champ{
+                    display: flex;
+                    flex-direction: column;
+                    gap: 2px;
+
+                    label{
+                        color: $colorText;
+                    }
+
+                    select{
+                        width: 100%;
+                        border: 1px solid $colorTitre;
+                        border-radius: 25px;
+                        background-color: $fond;
+                        padding: 0 15px;
+                        font-family: inherit;
+                        color: $colorText;
+                        height: 40px;
+                    }
+
+                    @include responsive(desktop){
+                        width: 100%;
+                    }
+
+                }
+
+                @include responsive(desktop){
+                    flex-direction: row; 
+                    justify-content: space-between;
+                    max-width: 100%; 
+                }
+
+                .boutons{
+                    max-width: 100%;
+                    display: flex;
+                    flex-direction: column;
+                    gap: 5px;
+                    
+                    .BoutonPrincipale,
+                    .BoutonSecondaire{
+                        max-width: 100%;
+                        height: 40px;
+
+                        @include responsive(desktop){
+                            width: 150px;
+                            margin-top: 23px;
+                        }
+                    } 
+
+                    @include responsive(desktop){
+                    flex-direction: row; 
+                    }
+                }
+            }
+        }
+
         .capsules{
             margin-top: 20px;
             display: flex;

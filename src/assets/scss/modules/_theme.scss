@@ -1,0 +1,10 @@
+@use "../abstracts/index" as *;
+
+.themeCard{
+    background-color: $fondSecondary;
+    position: absolute;
+    padding: 5px 15px 5px 15px;
+    border-radius: 20px;
+    top: 15px;
+
+}

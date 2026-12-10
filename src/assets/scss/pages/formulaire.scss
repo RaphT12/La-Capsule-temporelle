@@ -31,8 +31,13 @@
             flex-direction: column;
             gap: 8px;
 
+            label{
+                color: $colorText;
+            }
+
             input,
-            textarea{
+            textarea,
+            select{
                 width: 100%;
                 border: 1px solid $colorTitre;
                 border-radius: 25px;
@@ -42,14 +47,19 @@
                 color: $colorText;
             }
 
-            input{
-                height: 40px;
+            input,
+            select{
+                height: 50px;
             }
 
             textarea{
-                height: 150px;
+                height: 170px;
                 padding: 15px;
                 resize: none;
+            }
+
+            p{
+                color: $colorRouge;
             }
         }
 

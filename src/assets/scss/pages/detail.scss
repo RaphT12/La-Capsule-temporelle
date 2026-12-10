@@ -41,6 +41,32 @@
             font-size: 18px;
         }
 
+        .MessageBloquer{
+            width: 80%;
+            max-width: 600px;
+            height: 230px;
+            background-color: $fondRouge;
+            border: 1px solid $borderRouge;
+            display: flex;
+            margin: auto;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            border-radius: 25px;
+
+            img{
+                width: 100px;
+            }
+
+            p{
+                color: $colorRouge;
+                font-size: 18px;
+                text-align: center;
+                width: 80%;
+            }
+        }
+
         p{
             font-size: 14px;
 

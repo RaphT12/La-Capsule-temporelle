@@ -1,20 +1,33 @@
 <?php ob_start() ?>
 
-<section class="PageDetail">
-    <div class="header">
-        <h1>Mon premier jour de cours</h1>
+<?php if($messageErreur != [] && array_key_exists('id', $messageErreur)): ?>
+    <div class="messageErreur">
+        <p><?= $messageErreur['id'] ?></p>
     </div>
-    <div class="infos">
-        <p><span>Auteur :</span> Lina</p>
-        <p><span>Pour :</span> Camille</p>
-        <p><span>Thème :</span> Souvenir</p>
-    </div>
-    <div class="message">
-        <h3>Message</h3>
-        <p>Je ne connais encore personne et j'ai peur de ne pas suivre. Quand tu liras ce message, tu auras sûrement fait des progrès énormes.</p>
-    </div>
-    <p class="dateCreation"><span>Créer le :</span> 11 / 08 / 2026</p>
-</section>
+<?php else: ?>
+    <section class="PageDetail">
+        <div class="header">
+            <h1><?= $infosCapsule['titre'] ?></h1>
+        </div>
+        <div class="infos">
+            <p><span>Auteur : </span><?= $infosCapsule['auteur'] ?></p>
+            <p><span>Pour : </span><?= $infosCapsule['destinataire'] ?></p>
+            <p><span>Thème : </span><?= $infosCapsule['nom_theme'] ?></p>
+        </div>
+        <div class="message">
+            <h3>Message</h3>
+            <?php if($infosCapsule['date_ouverture'] > $dateajd): ?>
+                <div class="MessageBloquer">
+                    <img src="assets/images/cadenas.png" alt="Cadenas">
+                    <p>Le message seras disponible dans <?= timeLeft($infosCapsule['date_ouverture'])?></p>
+                </div>
+            <?php else: ?>   
+                <p><?= $infosCapsule['message'] ?></p>
+            <?php endif ?>
+        </div>
+        <p class="dateCreation"><span>Créer le : </span><?= mb_substr($infosCapsule['date_creation'], 0, 10) ?></p>
+    </section>
+<?php endif ?>
 
 
 

@@ -12,4 +12,5 @@ function render($path, $template = false, $data = [])
 	} else {
 		require "views/$path.php";
 	}
+	
 }

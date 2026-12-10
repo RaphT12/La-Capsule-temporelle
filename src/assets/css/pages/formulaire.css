@@ -212,52 +212,127 @@ footer .footer .copyright {
   width: 90%;
   border: 1px solid #704300;
   border-radius: 25px;
-  min-height: 180px;
-  background-color: #E5CAAE;
+  min-height: 220px;
+  box-shadow: 0 8px 24px rgba(112, 67, 0, 0.08), 0 2px 6px rgba(112, 67, 0, 0.05);
+  background-color: #FFFBF9;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  flex-direction: column;
+  position: relative;
 }
 .ferme .contenuCapsuleFerme {
   display: flex;
   flex-direction: column;
-  align-items: center;
   gap: 15px;
+  margin-left: 15px;
 }
-.ferme .contenuCapsuleFerme .Cadenas {
-  display: flex;
-  align-items: center;
-  gap: 15px;
-  font-size: 24px;
-  font-weight: 600;
+.ferme .contenuCapsuleFerme .titre {
+  width: 90%;
+  margin-top: 80px;
 }
-.ferme .contenuCapsuleFerme .Cadenas img {
-  width: 40px;
+.ferme .contenuCapsuleFerme .footerCard {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+}
+.ferme .contenuCapsuleFerme .footerCard .separation {
+  width: 90%;
+  height: 1px;
+  margin-bottom: 10px;
+  background-color: #704300;
 }
 
-.ouvert {
-  width: 90%;
-  border: 1px solid #704300;
-  border-radius: 25px;
-  min-height: 180px;
+.scelle {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 10px;
+  position: absolute;
+  padding: 5px 10px 5px 10px;
+  border-radius: 20px;
+  top: 10px;
+  right: 10px;
 }
-.ouvert .contenuCapsuleOuvert {
+.scelle p {
+  font-size: 13px;
+}
+.scelle img {
+  width: 17px;
+}
+.scelle {
+  background-color: #fee2e2;
+  border: 1px solid #991b1b;
+}
+.scelle p {
+  color: #ff4e4e;
+}
+
+.ouvert {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  position: absolute;
+  padding: 5px 10px 5px 10px;
+  border-radius: 20px;
+  top: 10px;
+  right: 10px;
+}
+.ouvert p {
+  font-size: 13px;
+}
+.ouvert img {
+  width: 17px;
+}
+.ouvert {
+  background-color: #dcfce7;
+  border: 1px solid #166534;
+}
+.ouvert p {
+  color: #0c7332;
+}
+
+.themeCard {
+  background-color: #E5CAAE;
+  position: absolute;
+  padding: 5px 15px 5px 15px;
+  border-radius: 20px;
+  top: 15px;
+}
+
+.ouverte {
+  width: 90%;
+  border: 1px solid #704300;
+  border-radius: 25px;
+  min-height: 220px;
+  box-shadow: 0 8px 24px rgba(112, 67, 0, 0.08), 0 2px 6px rgba(112, 67, 0, 0.05);
+  background-color: #FFFBF9;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  width: 90%;
-  margin: auto;
+  position: relative;
 }
-.ouvert .contenuCapsuleOuvert .haut {
+.ouverte .contenuCapsuleOuvert {
   display: flex;
-  justify-content: space-between;
-  align-items: center;
+  flex-direction: column;
+  gap: 15px;
+  margin-left: 15px;
 }
-.ouvert .contenuCapsuleOuvert .haut .cadenaOuvert .cadenasOuvert {
-  width: 37px;
+.ouverte .contenuCapsuleOuvert .titre {
+  width: 90%;
+  margin-top: 70px;
+}
+.ouverte .contenuCapsuleOuvert .titre p {
+  margin-top: 5px;
+}
+.ouverte .contenuCapsuleOuvert .footerCard {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+}
+.ouverte .contenuCapsuleOuvert .footerCard .separation {
+  width: 90%;
+  height: 1px;
+  margin-bottom: 10px;
+  background-color: #704300;
 }
 
 body {
@@ -275,6 +350,7 @@ h3 {
   font-size: 24px;
   color: #704300;
   font-weight: 600;
+  line-height: 30px;
 }
 
 h1 {
@@ -316,8 +392,24 @@ h2 {
 }
 
 span {
-  font-size: 20px;
+  font-size: 18px;
   font-weight: 600;
+}
+
+.messageErreur {
+  margin: 150px auto;
+  display: flex;
+  border-radius: 100px;
+  border: 1px solid #991b1b;
+  align-items: center;
+  justify-content: center;
+  background-color: #fee2e2;
+  height: 50px;
+  min-width: 70%;
+  max-width: 300px;
+}
+.messageErreur p {
+  color: #ff4e4e;
 }
 
 .PageFormulaire {
@@ -350,8 +442,12 @@ span {
   flex-direction: column;
   gap: 8px;
 }
+.PageFormulaire form .champ label {
+  color: #4B2D00;
+}
 .PageFormulaire form .champ input,
-.PageFormulaire form .champ textarea {
+.PageFormulaire form .champ textarea,
+.PageFormulaire form .champ select {
   width: 100%;
   border: 1px solid #704300;
   border-radius: 25px;
@@ -360,13 +456,17 @@ span {
   font-family: inherit;
   color: #4B2D00;
 }
-.PageFormulaire form .champ input {
-  height: 40px;
+.PageFormulaire form .champ input,
+.PageFormulaire form .champ select {
+  height: 50px;
 }
 .PageFormulaire form .champ textarea {
-  height: 150px;
+  height: 170px;
   padding: 15px;
   resize: none;
+}
+.PageFormulaire form .champ p {
+  color: #ff4e4e;
 }
 .PageFormulaire form .BoutonPrincipale {
   align-self: center;

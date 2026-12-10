@@ -1,0 +1,11 @@
+@use "../abstracts/index" as *;
+
+.scelle{
+    @include Cadena();
+    background-color: $fondRouge;
+    border: 1px solid $borderRouge;
+
+    p{
+        color: $colorRouge;
+    }
+}

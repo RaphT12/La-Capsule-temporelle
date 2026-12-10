@@ -9,27 +9,50 @@
 	<form action="" method="POST">
 		<div class="champ">
 			<label for="titre"><span>Titre</span></label>
-			<input type="text" id="titre" name="titre" required>
+			<input type="text" id="titre" name="titre">
+			<?php if($messageErreur != [] && array_key_exists('titre', $messageErreur)): ?>
+				<p><?= $messageErreur['titre'] ?></p>
+			<?php endif ?>
 		</div>
 		<div class="champ">
 			<label for="auteur"><span>Auteur</span></label>
-			<input type="text" id="auteur" name="auteur" required>
+			<input type="text" id="auteur" name="auteur">
+			<?php if($messageErreur != [] && array_key_exists('auteur', $messageErreur)): ?>
+				<p><?= $messageErreur['auteur'] ?></p>
+			<?php endif ?>
 		</div>
 		<div class="champ">
 			<label for="destinataire"><span>Destinataire</span></label>
-			<input type="text" id="destinataire" name="destinataire" required>
+			<input type="text" id="destinataire" name="destinataire">
+			<?php if($messageErreur != [] && array_key_exists('destinataire', $messageErreur)): ?>
+				<p><?= $messageErreur['destinataire'] ?></p>
+			<?php endif ?>
 		</div>
 		<div class="champ">
 			<label for="date_ouverture"><span>Date d'ouverture</span></label>
-			<input type="date" id="date_ouverture" name="date_ouverture" required>
+			<input type="date" id="date_ouverture" name="date_ouverture">
+			<?php if($messageErreur != [] && array_key_exists('date_ouverture', $messageErreur)): ?>
+				<p><?= $messageErreur['date_ouverture'] ?></p>
+			<?php endif ?>
 		</div>
 		<div class="champ">
 			<label for="theme"><span>Theme</span></label>
-			<input type="text" id="theme" name="theme" required>
+			<select name="theme" id="theme">
+				<option value="">Choisire un theme</option>
+				<?php foreach($themes as $theme): ?>
+					<option value="<?= $theme['id_theme'] ?>"><?= $theme['nom_theme'] ?></option>
+				<?php endforeach ?>
+			</select>
+			<?php if($messageErreur != [] && array_key_exists('theme', $messageErreur)): ?>
+				<p><?= $messageErreur['theme'] ?></p>
+			<?php endif ?>
 		</div>
 		<div class="champ">
 			<label for="message"><span>Message</span></label>
-			<textarea id="message" name="message" required></textarea>
+			<textarea id="message" name="message"></textarea>
+			<?php if($messageErreur != [] && array_key_exists('message', $messageErreur)): ?>
+				<p><?= $messageErreur['message'] ?></p>
+			<?php endif ?>
 		</div>
 		<button type="submit" class="BoutonPrincipale">Creer la capsule</button>
 	</form>
